@@ -6,8 +6,10 @@ Read this guide before working on the project. Use it to scope changes and verif
 
 - Build a single-user personal task manager with plain PHP and MySQL. No authentication is required.
 - Reuse last year's To-Do app attributes and relational database. Reuse its mockup, ER diagram, seed data, entry forms, and summary table where available. Adapt reused forms and views to PHP submissions and database results.
+- `index.html` and `styles.css` contain a sidebar demo. The page references a missing `app.js` and has no task form or summary table. Treat these files as a prototype when assessing what can be reused.
 - Use `database.sql` as the current schema reference. `task` already has `idTask`, `title`, `description`, `dueDate`, `createdDate`, `idPriority`, `idStatus`, `idImpact`, and `idEffort`. Its lookup tables are `priority`, `status`, `impact`, and `effort`. Preserve the existing attributes, relationships, and records when extending the schema. The due date is optional in the brief.
-- The current SQL export has no category or many-to-many relationship. The assignment requires categories and one meaningful many-to-many relationship. Tags are the current candidate because tasks can share tags and each task can have multiple tags. Verify whether the previous project already has these structures. If a schema extension is needed, carry it through to the import SQL and ER diagram.
+- Use `Homework_Proj_Er.png` as the baseline ER diagram. It shows each task belonging to one priority, status, impact, and effort value, while the corresponding SQL foreign keys currently allow `NULL`. Make the final ER diagram reflect the constraints the application and database enforce.
+- The current SQL export and ER diagram omit categories and a many-to-many relationship. The assignment requires both. Tags are the current candidate because tasks can share tags and each task can have multiple tags. Carry any schema extension through to the import SQL and final ER diagram.
 - The diagram lists `Pending`, `In Progress`, `Completed`, and `Cancelled` for direct dashboard updates. The current SQL seed uses `Done`, `Waiting`, and `Completed`. Reconcile the two sets while preserving existing task records. Document any status mapping and which statuses count toward completion before implementing completion metrics.
 
 ## Application layers
