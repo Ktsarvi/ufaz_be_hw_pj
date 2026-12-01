@@ -1,0 +1,85 @@
+db = {
+  task: [
+    {
+      idTask: 1,
+      title: "Finish Math Assignment",
+      description: "Complete linear algebra exercises and submit report",
+      dueDate: { $date: "2026-05-01T00:00:00.000Z" },
+      createdDate: { $date: "2026-04-20T00:00:00.000Z" },
+      idPriority: 1,
+      idStatus: 2,
+      idImpact: 3,
+      idEffort: 2,
+    },
+    {
+      idTask: 2,
+      title: "Prepare Presentation",
+      description: "Create slides for project presentation and rehearse",
+      dueDate: { $date: "2026-04-25T00:00:00.000Z" },
+      createdDate: { $date: "2026-04-10T00:00:00.000Z" },
+      idPriority: 2,
+      idStatus: 1,
+      idImpact: 2,
+      idEffort: 1,
+    },
+    {
+      idTask: 3,
+      title: "Fix Website Bugs",
+      description: "Resolve UI issues and backend API errors",
+      dueDate: { $date: "2026-04-15T00:00:00.000Z" },
+      createdDate: { $date: "2026-04-01T00:00:00.000Z" },
+      idPriority: 1,
+      idStatus: 2,
+      idImpact: 3,
+      idEffort: 3,
+    },
+    {
+      idTask: 4,
+      title: "Study for Exam",
+      description: "Revise database concepts and practice SQL",
+      dueDate: { $date: "2026-05-10T00:00:00.000Z" },
+      createdDate: { $date: "2026-04-22T00:00:00.000Z" },
+      idPriority: 3,
+      idStatus: 3,
+      idImpact: 2,
+      idEffort: 2,
+    },
+    {
+      idTask: 5,
+      title: "Design UI Mockups",
+      description: "Create UI designs for SaaS dashboard",
+      dueDate: { $date: "2026-04-18T00:00:00.000Z" },
+      createdDate: { $date: "2026-04-05T00:00:00.000Z" },
+      idPriority: 2,
+      idStatus: 2,
+      idImpact: 2,
+      idEffort: 2,
+    },
+  ],
+
+  priority: [
+    { idPriority: 1, priorityList: "Critical" },
+    { idPriority: 2, priorityList: "High" },
+    { idPriority: 3, priorityList: "Medium" },
+    { idPriority: 4, priorityList: "Low" },
+    { idPriority: 5, priorityList: "Very Low" },
+  ],
+
+  status: [
+    { idStatus: 1, statusList: "Done" },
+    { idStatus: 2, statusList: "Waiting" },
+    { idStatus: 3, statusList: "Completed" },
+  ],
+
+  impact: [
+    { idImpact: 1, impactList: "Minor" },
+    { idImpact: 2, impactList: "Moderate" },
+    { idImpact: 3, impactList: "Significant" },
+  ],
+
+  effort: [
+    { idEffort: 1, effortList: "Minimal" },
+    { idEffort: 2, effortList: "Light" },
+    { idEffort: 3, effortList: "Hard" },
+  ],
+};

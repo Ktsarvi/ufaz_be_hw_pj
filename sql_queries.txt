@@ -1,0 +1,37 @@
+1. Get all tasks with high priority
+SELECT * FROM task
+WHERE idPriority = 2;
+Purpose: filters tasks by priority level
+
+2. Join tasks with priority
+SELECT t.title, s.priorityList
+FROM task t
+JOIN priority s ON t.idPriority = s.idPriority;
+Purpose: display readable priority instead of IDs
+
+3. Tasks due soon
+SELECT * FROM task
+WHERE dueDate < '2026-05-01';
+Purpose: find urgent tasks
+
+4. Count tasks per status
+SELECT s.statusList, COUNT(*) as total
+FROM task t
+JOIN status s ON t.idStatus = s.idStatus
+GROUP BY s.statusList;
+Purpose: analyze workload distribution
+
+5. Stage of tasks
+SELECT t.title, s.statusList
+FROM task t
+JOIN status s ON t.idStatus = s.idStatus;
+Purpose: See what stage each task is in
+
+6. Get Significant impact and Hard effort
+SELECT t.title, i.impactList, e.effortList
+FROM task t
+JOIN impact i ON t.idImpact = i.idImpact
+JOIN effort e ON t.idEffort = e.idEffort
+WHERE i.impactList = 'Significant'
+AND e.effortList = 'Hard';
+Purpose: Identify the most demanding and important tasks
