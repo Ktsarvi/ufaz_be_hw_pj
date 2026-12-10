@@ -1,0 +1,1 @@
+Add the verified public HTTPS URL here after deploying the task manager on Alwaysdata.
