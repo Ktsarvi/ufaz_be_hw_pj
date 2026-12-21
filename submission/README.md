@@ -17,13 +17,13 @@ A single-user PHP and MySQL task manager. The dashboard supports task CRUD, dire
 
 ## Application structure
 
-| Path | Purpose |
-| --- | --- |
-| `public/` | PHP entry point, CSS, and bundled chart scripts |
-| `src/` | Database connection, business entities, validation, filters, and queries |
-| `views/` | Server-rendered dashboard, task forms, labels, and reports |
-| `design/` | Mockup, database diagrams, and the relationship rationale |
-| `technical-report.txt` | Short technical report in the submission folder |
-| `public-url.txt` | Public URL entry to complete after deployment |
+| Path                   | Purpose                                                                  |
+| ---------------------- | ------------------------------------------------------------------------ |
+| `public/`              | PHP entry point, CSS, and bundled chart scripts                          |
+| `src/`                 | Database connection, business entities, validation, filters, and queries |
+| `views/`               | Server-rendered dashboard, task forms, labels, and reports               |
+| `design/`              | Mockup, database diagrams, and the relationship rationale                |
+| `technical-report.txt` | Short technical report in the submission folder                          |
+| `public-url.txt`       | Public URL entry to complete after deployment                            |
 
 Report dates filter `createdDate` inclusively. Completion rate is the number of Completed tasks divided by all matching tasks, including Cancelled tasks in the denominator. An empty result has no completion rate. Overdue and seven-day counts include tasks with due dates that are neither Completed nor Cancelled. The dashboard and CSV follow the same filters and sorting.
