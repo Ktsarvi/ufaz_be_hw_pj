@@ -20,6 +20,10 @@
     --chart-ink: #535b6b;
     --chart-grid: #e6e8ee;
     --chart-series: #898fa1;
+    --status-progress: #215cba;
+    --status-pending: #915600;
+    --status-completed: #147047;
+    --status-cancelled: #b32842;
     font-family: "Segoe UI", system-ui, sans-serif;
     font-size: 100%;
     line-height: 1.5;
@@ -201,9 +205,11 @@ p { color: var(--muted); }
     border-radius: 50%;
     background: var(--status-marker, #777e8d);
 }
-.pending { --status-marker: #936723; }
-.progress { --status-marker: #5d50bc; }
-.completed { --status-marker: #357657; }
+.progress, select[name="status"]:has(option[value="1"]:checked) { --status-marker: var(--status-progress); }
+.pending, select[name="status"]:has(option[value="2"]:checked) { --status-marker: var(--status-pending); }
+.completed, select[name="status"]:has(option[value="3"]:checked) { --status-marker: var(--status-completed); }
+.cancelled, select[name="status"]:has(option[value="4"]:checked) { --status-marker: var(--status-cancelled); }
+.status-label { color: var(--status-marker, var(--secondary)); font-weight: 600; }
 
 .filters-panel { padding: 1rem; margin-bottom: 1.5rem; }
 .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
@@ -271,9 +277,13 @@ thead th { font-size: 0.875rem; font-weight: 600; white-space: nowrap; }
 .overdue { display: block; color: var(--danger); font-size: 0.875rem; font-weight: 500; }
 .status-form { display: flex; align-items: center; gap: 0.5rem; }
 select.status-select { min-width: 7rem; min-height: 2.25rem; padding-block: 0.25rem; font-size: 0.875rem; }
-.status-select.completed { color: var(--positive); }
-.status-select.progress { color: var(--primary); }
-.status-select.cancelled, .status-select.neutral { color: var(--muted); }
+select.status-select, select[name="status"]:has(option:checked:is([value="1"], [value="2"], [value="3"], [value="4"])) {
+    color: var(--status-marker, var(--muted));
+    background-color: color-mix(in srgb, currentColor 10%, white);
+    border-color: color-mix(in srgb, currentColor 55%, white);
+    font-weight: 600;
+}
+select[name="status"] option { color: var(--ink); background: var(--surface); }
 .tags { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0; margin: 0.25rem 0 0; list-style: none; }
 .tags li { padding: 0 0.5rem; border-radius: 0.25rem; color: var(--muted); background: var(--raised); font-size: 0.875rem; font-weight: 400; overflow-wrap: anywhere; }
 .empty-state { padding: 1.5rem 1rem; text-align: center; }

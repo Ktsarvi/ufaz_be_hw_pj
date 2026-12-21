@@ -1,7 +1,8 @@
 # Design and database rationale
 
 - [Interface mockup](interface-mockup.png) shows the desktop dashboard and the mobile task form.
-- [Entity–relationship diagram](entity-relationship.png) shows the conceptual entities and cardinalities.
+- [Chen-style ER diagram](er-diagram-chen.png) shows entities, attributes, underlined primary keys, and relationship diamonds. An [editable SVG](er-diagram-chen.svg) is included.
+- [Entity overview](entity-relationship.png) summarizes the same relationships and cardinalities.
 - [Relational schema](relational-schema.png) shows the MySQL tables and keys.
 
 The task table reuses the original title, description, due date, creation date, and priority, status, impact, and effort relationships. Lookup tables keep reusable labels consistent across tasks. A category classifies a task for filtering and reporting. Category and tag names are unique so a user cannot create duplicate labels.

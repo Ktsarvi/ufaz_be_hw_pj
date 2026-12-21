@@ -9,6 +9,7 @@ Read this guide before working on the project. Use it to scope changes and verif
 - Serve the application from `public/`. The root `index.html` and `styles.css` are the old sidebar prototype.
 - Use `database.sql` for a new installation. Use `migrate-existing.sql` for the original five-table installation. Preserve the original task attributes, lookup relationships, and task records. Use `design/` for the final mockup and database diagrams.
 - Tasks use one category and can share many tags via `task_tag`. Keep the SQL, relational schema diagram, and ER diagram consistent when changing relationships.
+- Include a Chen-style ER diagram with entity rectangles, attribute ovals, underlined primary keys, relationship diamonds, and cardinalities in the submission design folder.
 - Statuses are `Pending`, `In Progress`, `Completed`, and `Cancelled`. The seed and migration map the previous `Done` tasks to `Completed` and `Waiting` tasks to `Pending`. Only Completed tasks contribute to the completion numerator.
 
 ## Application layers
@@ -25,6 +26,8 @@ Read this guide before working on the project. Use it to scope changes and verif
 - Report task distributions by status, priority, and category, plus the task completion rate. Support report filters for date range, category, status, and priority. Date bounds apply inclusively to `createdDate`. Completion rate uses all matching tasks as the denominator. Calculate the data with PHP and SQL aggregates, and pass the results to the bundled Chart.js to draw the charts.
 
 ## Technology and quality
+
+- Keep status colors consistent across the dashboard, forms, filters, and charts. Use amber for Pending, blue for In Progress, green for Completed, and red for Cancelled. Keep visible text labels.
 
 - Use semantic, W3C-compliant HTML5 and responsive CSS Grid and/or Flexbox. Make navigation, tables, and forms readable, accessible, and usable on desktop and mobile.
 - Use custom PHP classes for business entities such as `Task`, `Category`, `Priority`, `Status`, and `Tag` if tags are used. Keep database access, business logic, and HTML rendering organized.

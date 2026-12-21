@@ -1,3 +1,5 @@
 /config.local.php
 /submission/config.local.php
 /submission/*.zip
+
+/.preview/

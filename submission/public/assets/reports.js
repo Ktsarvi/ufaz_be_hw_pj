@@ -5,7 +5,8 @@ if (typeof Chart === 'function') {
     const ink = theme.getPropertyValue('--chart-ink').trim();
     const grid = theme.getPropertyValue('--chart-grid').trim();
     const seriesColor = theme.getPropertyValue('--chart-series').trim();
-    const accent = theme.getPropertyValue('--primary').trim();
+    const statusColors = ['progress', 'pending', 'completed', 'cancelled']
+        .map(tone => theme.getPropertyValue('--status-' + tone).trim());
     const mono = 'Consolas, ui-monospace, monospace';
 
     Chart.defaults.color = ink;
@@ -24,7 +25,7 @@ if (typeof Chart === 'function') {
                 datasets: [{
                     label: 'Tasks',
                     data: series.map((row) => row.count),
-                    backgroundColor: series.map((row) => isStatus && row.id === 3 ? accent : seriesColor),
+                    backgroundColor: series.map(row => isStatus ? statusColors[row.id - 1] || seriesColor : seriesColor),
                     borderRadius: 3,
                     maxBarThickness: isStatus ? 24 : 16,
                 }],
